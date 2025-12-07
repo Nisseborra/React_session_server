@@ -1,25 +1,33 @@
 
+
 const express = require('express');
 const http = require('http');
-const { connect } = require('http2');
-const { disconnect } = require('process');
+//const { connect } = require('http2');
+//const { disconnect } = require('process');
 
-const socketIO = require('socket.io');
+
+const {Server} = require('socket.io');
+
+
 
 
 const app = express();
 const server = http.createServer(app);
-const io = socketIO(server, {
+
+
+const io =  new Server(server, {
 cors: {
-    origin: "*",
+    origin: "http://localhost:5173",
     methods: ["GET", "POST"]
-        
     }
 }
 );
 
 
+
+
 app.use(express.static('Public'));
+
 
 server.listen(3000, () =>{
     console.log("server start")
@@ -29,9 +37,14 @@ server.listen(3000, () =>{
 
 
 
+
+
+
+
+
 let sessions = {
     "room1": {
-        id: "room1",
+        id: "Room1",
         players: [
             {username: "Nils", color: "red", ready: false },
             {username: "Nils", color: "red", ready: false },
@@ -41,7 +54,7 @@ let sessions = {
         //numplayer: players.length
     },
     "room2": {
-        id: "room2",
+        id: "Room2",
         players: [
             {username: "ben", color: "red", ready: false },
             {username: "alice", color: "blue", ready: false }
@@ -52,13 +65,23 @@ let sessions = {
 
 
 
+
+
+
 function updateSessions(){
     io.emit("sessions", sessions);
 }
 
 
-io.on("connection", socket =>{
+
+
+io.on("connection", (socket) =>{
     console.log(`user conneted: ${socket.id}`);
-    io.emit("sessions", sessions);
+    socket.emit("sessions", sessions);
     console.log("session sent")
+
+  
+
 })
+
+
