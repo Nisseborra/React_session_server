@@ -1,21 +1,45 @@
 
+import { useNavigate} from "react-router-dom";
+import { useEffect, useState } from "react";
 
+import { useLocation } from "react-router-dom";
+import { io } from "socket.io-client";
+const socket = io("http://localhost:3000");
 
+const roomet = null;
 
-const players= [
-            {username: "Nils", color: "red", ready: false },
-            {username: "Nils", color: "red", ready: false },
-            {username: "Nils", color: "red", ready: false },
-            {username: "Nils", color: "red", ready: false }
-        ];
 
 export default function Room(){
+    const location = useLocation();
+    const roomkey = location.state;
+   
+    const[roomData, setRoomdata] = useState({players: []});
+    //console.log("roomkey", roomkey)
+
+ 
+      useEffect(()=> {
+            socket.emit("update_sessions")
+           socket.on("sessions", (data) =>{
+                   
+                   console.log("room recaived")
+                   setRoomdata(data[roomkey]);
+
+               });
+         
+       
+          
+       }, [])
+   
+
+    
+    
 
 
 
 return(
 <div>
-    <h2>Room</h2>
+    <h2>{roomData.id}</h2>
+    
 
 
     <table>
@@ -30,19 +54,19 @@ return(
 
         <tbody>
           
-            {Object.values(players).map((players, i) =>(
+            {roomData.players.map((players, i) =>(
                 <tr key ={i}>
                 <td>{players.username}</td>
                 <td>{players.color}</td>
                 <td>
-                    <input type="checkbox" name="ready" id="ready" onClick="return false" />
+                    <input type="checkbox" name="ready" id="ready"  />
                 </td>
                 </tr>
             ))}
 
         </tbody>
     </table>
-    
+    <button> Ready</button>
 </div>
 
 )

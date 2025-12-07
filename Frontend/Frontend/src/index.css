@@ -35,6 +35,13 @@ h1 {
   line-height: 1.1;
 }
 
+h2{
+  font-family: "Snell Roundhand, cursive";
+  font-size: 3em;
+  margin-bottom: 1em;;
+
+}
+
 button {
   border-radius: 8px;
   border: 1px solid transparent;
@@ -48,6 +55,10 @@ button {
 }
 
 
+thead, tbody {
+  text-align: center;
+  text-size-adjust: 75p;
+}
 
 
 
@@ -60,13 +71,19 @@ input {
   font-family: inherit;
   background-color: #1a1a1a;
   cursor: pointer;
+  
 }
+
+table{
+  text-align: right;
+}
+
 
 label{
   font-size: 1.5em;
-  border-radius:  8px;
-
 }
+
+
 button:hover {
   border-color: #646cff;
 }
@@ -86,4 +103,13 @@ button:focus-visible {
   button {
     background-color: #f9f9f9;
   }
+}
+
+th{
+  font-family: 'Cinzel';
+  font-size: 1.5em;
+  padding: 1em;
+}
+td{
+  font-size: 1.3em;
 }
