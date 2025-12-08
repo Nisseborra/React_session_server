@@ -9,6 +9,9 @@ const http = require('http');
 const {Server} = require('socket.io');
 
 
+
+//SESSIONS OCH ROOM###################################################################################
+
 let x_kordinater = [0, 1, 2,3,4,5,6,7,8,9]
 let y_kordinater = [0, 1, 2,3,4,5,6,7,8,9]
 
@@ -94,7 +97,7 @@ io.on("connection", (socket) =>{
     console.log("session sent")
     console.log(sessions)
     
-    
+ //######################   
 socket.on("join", (p, room )=>{
     console.log("join recavied", room.type);
     
@@ -127,11 +130,29 @@ const player ={
     
 
 
-         socket.on("update_sessions", (data)=>{
-               socket.emit("sessions", sessions);
+        socket.on("update_sessions", ( room)=>{
+              socket.emit("sessions", sessions);
             
-        }
-        )
+        });
+
+
+        socket.on("ready", (room) => {
+            for ( let i = 0; i < sessions[room].players.length; i++){
+      
+                    if(socket.id == sessions[room].players[i].socketid){
+                        sessions[room].players[i].ready = true;
+                        return updateSessions();
+   
+                    }
+    };
+
+
+
+
+
+
+        });
+        
     
     
     

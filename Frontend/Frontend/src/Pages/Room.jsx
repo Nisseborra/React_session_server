@@ -17,12 +17,11 @@ function ready_state(player){
     if(player.ready == true){
          return(<h3>READY</h3>)
     }
-        
-      
-
-
 }
 
+function pressed_ready(){
+        socket.emit("ready", roomkey);
+}
 
 export default function Room(){
     const location = useLocation();
@@ -82,7 +81,7 @@ return(
 
         </tbody>
     </table>
-    <button onClick={() => chanage_ready_state}> Ready</button>
+    <button onClick={() => pressed_ready()}> Ready</button>
 </div>
 
 )
