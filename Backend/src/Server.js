@@ -9,10 +9,13 @@ const http = require('http');
 const {Server} = require('socket.io');
 
 
-
+let x_kordinater = [0, 1, 2,3,4,5,6,7,8,9]
+let y_kordinater = [0, 1, 2,3,4,5,6,7,8,9]
 
 const app = express();
 const server = http.createServer(app);
+
+
 
 
 const io =  new Server(server, {
@@ -44,6 +47,7 @@ server.listen(3000, () =>{
             {username: "Nils", color: "red", ready: false }
 */
 
+const colors = ["blue", "red", "green", "yellow", "brown", "white", "black", "purple", "gray", "rainbow"];
 
 
 
@@ -93,20 +97,33 @@ io.on("connection", (socket) =>{
     
 socket.on("join", (p, room )=>{
     console.log("join recavied", room.type);
-   
-        const player = {
-            username: p.username,
-            id: socket.id,
-            color: p.color ,
-            ready: p.ready
+    
+const player ={
+        username: "",
+        socketid: "",
+        color: "",
+        ready: false,
+        x: 0,
+        y: 0,
+        health: 100,
+        alive: true,
+      //  this.image = new Image();
+        //this.image.src = 'PixelCharacter.png';
+        speed : 100
+}
+        player.username = p.username;
+        player.socketid = socket.id;
+        player.color = colors[sessions[room].players.length +1 ];
+        player.x = x_kordinater[sessions[room].players.length +1]
+        player.y= y_kordinater[sessions[room].players.length +1]
 
-        }
+        
 
         sessions[room].players.push(player);
-        console.log("join player session", sessions[room])
+        console.log("join player session", sessions[room].players)
         socket.emit("sessions", sessions);
          });
-    
+
     
 
 

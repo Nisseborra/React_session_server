@@ -2,18 +2,11 @@ import { useNavigate} from "react-router-dom";
 import { useEffect, useState } from "react";
 import { io } from "socket.io-client";
 import Room from "./Room";
+import { Player } from "../Player";
 
 
   const socket = io("http://localhost:3000");
 
-let player = {
-    username: "", //document.getElementById(username.htmlFor),
-    socketid: "" ,
-    color: "",
-    ready: false
-}
-
-const colors = ["blue", "red", "green", "yellow", "brown", "white", "black", "purple", "gray", "rainbow"];
 
 
 
@@ -22,7 +15,6 @@ const colors = ["blue", "red", "green", "yellow", "brown", "white", "black", "pu
 export default function Session() {
     const nav = useNavigate();
     const [sessions, setSessions] = useState({})
-
 
 
     useEffect(()=> {
@@ -45,9 +37,8 @@ export default function Session() {
     
 function joinroom(room){
     console.log("join room", room)
-
+    const player = new Player(0,0);
     let username = document.getElementById("username").value;
-    player.color = colors[sessions[room].players.length];
 
     for ( let i = 0; i < sessions[room].players.length; i++){
       
@@ -59,7 +50,7 @@ function joinroom(room){
     if(username == ""){
         return(alert("PUT IN USERNAME"))
     }
-    else if(sessions[room] <= 10){
+    else if(sessions[room].players.length >= 10){
         return(alert("ROOM FULL"))
     }
 

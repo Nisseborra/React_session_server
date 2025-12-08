@@ -6,23 +6,39 @@ import { useLocation } from "react-router-dom";
 import { io } from "socket.io-client";
 const socket = io("http://localhost:3000");
 
-const roomet = null;
+
+
+
+
+function ready_state(player){
+    if (player.ready == false){
+       return(<h3 >NOT READY</h3>)
+    }
+    if(player.ready == true){
+         return(<h3>READY</h3>)
+    }
+        
+      
+
+
+}
 
 
 export default function Room(){
     const location = useLocation();
     const roomkey = location.state;
-   
+    
     const[roomData, setRoomdata] = useState({players: []});
     //console.log("roomkey", roomkey)
 
  
       useEffect(()=> {
-            socket.emit("update_sessions")
+        socket.emit("update_sessions")
            socket.on("sessions", (data) =>{
                    
                    console.log("room recaived")
                    setRoomdata(data[roomkey]);
+                   console.log()
 
                });
          
@@ -54,19 +70,19 @@ return(
 
         <tbody>
           
-            {roomData.players.map((players, i) =>(
+            {roomData.players.map((player, i) =>(
                 <tr key ={i}>
-                <td>{players.username}</td>
-                <td>{players.color}</td>
+                <td>{player.username}</td>
+                <td>{player.color}</td>
                 <td>
-                    <input type="checkbox" name="ready" id="ready"  />
+                    {ready_state(player)}
                 </td>
                 </tr>
             ))}
 
         </tbody>
     </table>
-    <button> Ready</button>
+    <button onClick={() => chanage_ready_state}> Ready</button>
 </div>
 
 )
